@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regular Biology — Genetics Practice Packet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #1f2937;
+      --light-border: #cbd5e1;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --shade: #f3f4f6;
+      --pedigree-gray: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #e5e7eb;
+      font-size: 10pt;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only toolbar */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #111827;
+      color: #f9fafb;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      font-size: 13px;
+    }
+    .screen-toolbar code {
+      background: #374151;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .print-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .print-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Letter page container */
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 18px auto;
+      padding: 0.42in 0.48in 0.38in 0.48in;
+      background: #ffffff;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5pt;
+      margin-bottom: 6px;
+    }
+
+    .title-bar {
+      background: var(--accent);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12pt;
+      padding: 5px 10px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .page-footer {
+      margin-top: auto;
+      padding-top: 4px;
+      border-top: 1px solid var(--light-border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+
+    /* Reference / Key layouts */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 12px;
+      margin-bottom: 8px;
+      align-items: stretch;
+    }
+
+    .top-grid-equal {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+      margin-bottom: 8px;
+      align-items: stretch;
+    }
+
+    table.key-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+    }
+    table.key-table th {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 3px 7px;
+      border: 1px solid var(--accent);
+    }
+    table.key-table td {
+      padding: 2.5px 7px;
+      border: 1px solid var(--light-border);
+      vertical-align: middle;
+    }
+    table.key-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .info-box {
+      border: 1px solid var(--light-border);
+      background: #f8fafc;
+      border-radius: 4px;
+      padding: 6px 9px;
+      font-size: 9pt;
+    }
+    .info-box h3 {
+      margin: 0 0 4px 0;
+      font-size: 9.5pt;
+      color: var(--accent);
+    }
+    .info-box p {
+      margin: 2px 0;
+    }
+
+    .note-banner {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      padding: 4px 8px;
+      font-size: 8.5pt;
+      margin-bottom: 7px;
+      color: #374151;
+    }
+
+    /* Worked example card */
+    .example-box {
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 4px;
+      padding: 6px 10px;
+      margin-bottom: 9px;
+    }
+    .example-title {
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--accent);
+      margin: 0 0 4px 0;
+      /* Explicitly never force uppercase so allele case stays exact */
+      text-transform: none;
+    }
+    .example-body {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Problem rows */
+    .problem {
+      border-top: 1px solid var(--light-border);
+      padding: 7px 0;
+    }
+    .problem-first {
+      border-top: none;
+      padding-top: 3px;
+    }
+    .problem-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .problem-text {
+      flex: 1;
+      font-size: 9.5pt;
+    }
+    .problem-prompt {
+      margin: 0 0 5px 0;
+    }
+    .q-line {
+      margin: 4px 0;
+    }
+
+    /* Punnett squares with generous writing margins for top & left alleles */
+    .ps-wrap {
+      flex: 0 0 auto;
+      padding-top: 24px;
+      padding-left: 30px;
+      padding-right: 6px;
+      padding-bottom: 2px;
+    }
+    .ps-wrap.wide-margin {
+      padding-top: 28px;
+      padding-left: 40px;
+      padding-right: 6px;
+    }
+    .ps-wrap.worked {
+      padding: 0;
+    }
+
+    table.ps {
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.ps td {
+      width: 44px;
+      height: 38px;
+      border: 1.5px solid var(--border);
+      text-align: center;
+      vertical-align: middle;
+      font-size: 9.5pt;
+      background: #ffffff;
+    }
+    table.ps.lg td {
+      width: 54px;
+      height: 44px;
+      font-size: 9.5pt;
+    }
+    table.ps.md td {
+      width: 48px;
+      height: 40px;
+      font-size: 9.5pt;
+    }
+    table.ps.ex td {
+      width: 44px;
+      height: 32px;
+      font-size: 9pt;
+    }
+    table.ps.ex-lg td {
+      width: 52px;
+      height: 34px;
+      font-size: 9pt;
+    }
+    table.ps td.allele-cell {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      width: 30px;
+      height: 24px;
+      padding: 0 4px;
+    }
+    table.ps.ex-lg td.allele-cell {
+      width: 34px;
+      height: 24px;
+    }
+    table.ps td.corner-cell {
+      border: none;
+      background: transparent;
+      width: 30px;
+      height: 24px;
+    }
+
+    /* Four widely-spaced Punnett squares row (Page 2 #3) */
+    .four-squares-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      margin: 4px 0 6px 0;
+      padding-right: 4px;
+    }
+    .four-sq-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .four-sq-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 38px;
+      margin-bottom: 2px;
+    }
+    .four-sq-item .ps-wrap {
+      padding-top: 22px;
+      padding-left: 38px;
+      padding-right: 0;
+      padding-bottom: 0;
+    }
+
+    .blank {
+      display: inline-block;
+      border-bottom: 1.2px solid var(--ink);
+      min-width: 58px;
+      height: 12px;
+      vertical-align: baseline;
+    }
+    .blank.sm { min-width: 38px; }
+    .blank.md { min-width: 78px; }
+    .blank.lg { min-width: 140px; }
+    .blank.xl { min-width: 240px; }
+
+    .choice-pill {
+      display: inline-block;
+      border: 1px solid #9ca3af;
+      border-radius: 12px;
+      padding: 0 7px;
+      margin: 0 3px;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    /* Page 4: Aliens & Pedigree styles */
+    .alien-key-img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .alien-mini-img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .alien-match-img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .section-heading {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 7px 0 4px 0;
+      border-bottom: 1px solid var(--light-border);
+      padding-bottom: 2px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .cross-card {
+      border: 1.2px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 8px;
+      background: #ffffff;
+      text-align: center;
+    }
+    .cross-card-sub {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-align: left;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .alien-pair {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 3px;
+    }
+    .alien-offspring {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .parent-blanks {
+      font-size: 9pt;
+      margin: 3px 0 5px 0;
+    }
+
+    .pedigree-section {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .pedigree-box {
+      border: 1px solid var(--light-border);
+      border-radius: 4px;
+      padding: 4px;
+      background: #ffffff;
+      text-align: center;
+    }
+    .pedigree-answers {
+      background: var(--shade);
+      border: 1px solid var(--light-border);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 9pt;
+    }
+    .pedigree-answer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .matching-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .parent-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .parent-mini-card {
+      border: 1.2px solid var(--border);
+      border-radius: 4px;
+      padding: 6px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-num {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.3px solid var(--ink);
+      font-size: 8.5pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+    }
+    .children-match-box {
+      border: 1.2px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 4px;
+    }
+    .child-match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 9.5pt;
+    }
+
+    .sym-inline {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1.6px solid var(--ink);
+      vertical-align: -2px;
+      margin: 0 2px;
+    }
+    .sym-circle { border-radius: 50%; }
+    .sym-shaded { background: var(--pedigree-gray); }
+    .sym-unshaded { background: #ffffff; }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0;
+      }
+      html, body {
+        background: #ffffff;
+      }
+      .screen-toolbar {
+        display: none !important;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 8.5in;
+        min-height: 10.95in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen-toolbar">
+    <div>
+      <strong>Regular Biology — Genetics Practice Packet (4 Pages)</strong>
+      &nbsp;&middot;&nbsp; Place <code>alien-gray.png</code> and <code>alien-white.png</code> in the same folder as <code>index.html</code>.
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- =========================================================
+       PAGE 1: BASIC PUNNETT SQUARES (COMPLETE DOMINANCE)
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div>Name: <span class="blank xl"></span></div>
+      <div>Date: <span class="blank md"></span></div>
+      <div>Period: <span class="blank sm"></span></div>
+    </div>
+
+    <div class="title-bar">GENETICS PRACTICE 1: Basic Punnett Squares (Complete Dominance)</div>
+
+    <div class="top-grid">
+      <div>
+        <table class="key-table">
+          <thead>
+            <tr><th style="width:24%;">Allele</th><th>Pea Plant Trait</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>T</strong></td><td>Tall (dominant)</td></tr>
+            <tr><td><strong>t</strong></td><td>Short (recessive)</td></tr>
+            <tr><td><strong>S</strong></td><td>Smooth peas (dominant)</td></tr>
+            <tr><td><strong>s</strong></td><td>Wrinkled peas (recessive)</td></tr>
+            <tr><td><strong>P</strong></td><td>Purple flowers (dominant)</td></tr>
+            <tr><td><strong>p</strong></td><td>White flowers (recessive)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box">
+        <h3>Key Vocabulary &amp; Quick Warm-Up</h3>
+        <p><strong>Homozygous:</strong> two identical alleles (e.g., <strong>TT</strong> or <strong>tt</strong>)</p>
+        <p><strong>Heterozygous:</strong> two different alleles (e.g., <strong>Tt</strong>)</p>
+        <hr style="border:none; border-top:1px solid #cbd5e1; margin:5px 0;" />
+        <p><strong>1.</strong> Circle the <em>homozygous</em> genotypes:
+          <span class="choice-pill">TT</span>
+          <span class="choice-pill">Tt</span>
+          <span class="choice-pill">pp</span>
+          <span class="choice-pill">Ss</span>
+        </p>
+        <p style="margin-top:5px;"><strong>2.</strong> Genotype for heterozygous smooth peas: <span class="blank sm"></span></p>
+        <p style="margin-top:5px;"><strong>3.</strong> Phenotype of a plant with genotype <strong>pp</strong>: <span class="blank md"></span></p>
+      </div>
+    </div>
+
+    <!-- Worked Example -->
+    <div class="example-box">
+      <div class="example-title">Worked Example: Two heterozygous tall plants are crossed (Tt &times; Tt)</div>
+      <div class="example-body">
+        <div class="ps-wrap worked">
+          <table class="ps ex">
+            <tr>
+              <td class="corner-cell"></td>
+              <td class="allele-cell">T</td>
+              <td class="allele-cell">t</td>
+            </tr>
+            <tr>
+              <td class="allele-cell">T</td>
+              <td>TT</td>
+              <td>Tt</td>
+            </tr>
+            <tr>
+              <td class="allele-cell">t</td>
+              <td>Tt</td>
+              <td>tt</td>
+            </tr>
+          </table>
+        </div>
+        <div style="font-size: 9pt;">
+          <div><strong>Step 1:</strong> Place one parent's alleles across the top and the other's down the left side.</div>
+          <div><strong>Step 2:</strong> Fill in the 4 boxes (write the dominant capital letter first, e.g., <strong>Tt</strong>).</div>
+          <div style="margin-top:3px;"><strong>Genotype results:</strong> 25% <strong>TT</strong>, 50% <strong>Tt</strong>, 25% <strong>tt</strong> &nbsp;(Ratio: 1 : 2 : 1)</div>
+          <div><strong>Phenotype results:</strong> 75% Tall (<strong>TT</strong> + <strong>Tt</strong>), 25% Short (<strong>tt</strong>) &nbsp;(Ratio: 3 : 1)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 1 -->
+    <div class="problem problem-first">
+      <div class="problem-row">
+        <div class="ps-wrap">
+          <table class="ps">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>1. Cross: Pp &times; pp</strong> (purple-flowered plant &times; white-flowered plant)</p>
+          <p class="q-line">a) What percentage of the offspring will have white flowers? <span class="blank sm"></span>%</p>
+          <p class="q-line">b) What percentage of the offspring will have a heterozygous genotype? <span class="blank sm"></span>%</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 2 -->
+    <div class="problem">
+      <div class="problem-row">
+        <div class="ps-wrap">
+          <table class="ps">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>2. Cross: TT &times; tt</strong> (homozygous tall plant &times; short plant)</p>
+          <p class="q-line">a) What percentage of the offspring will have a tall phenotype? <span class="blank sm"></span>%</p>
+          <p class="q-line">b) What percentage of the offspring will have a homozygous recessive genotype? <span class="blank sm"></span>%</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 3 -->
+    <div class="problem">
+      <div class="problem-row">
+        <div class="ps-wrap">
+          <table class="ps">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>3.</strong> A pea plant that is <strong>heterozygous for pea shape</strong> is crossed with a pea plant that has <strong>wrinkled peas</strong>.</p>
+          <p class="q-line">Parent cross: <span class="blank sm"></span> &times; <span class="blank sm"></span></p>
+          <p class="q-line">a) What percentage of the offspring will have wrinkled peas? <span class="blank sm"></span>%</p>
+          <p class="q-line">b) What is the ratio of smooth peas to wrinkled peas? <span class="blank sm"></span> : <span class="blank sm"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 4 -->
+    <div class="problem">
+      <div class="problem-row">
+        <div class="ps-wrap">
+          <table class="ps">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>4. Deduction Challenge:</strong> Two <strong>tall</strong> pea plants are crossed and produce some <strong>short</strong> offspring.</p>
+          <p class="q-line">a) What must the genotypes of both parent plants be? <span class="blank sm"></span> &times; <span class="blank sm"></span></p>
+          <p class="q-line">b) Use the Punnett square to show what percentage of their offspring are expected to be tall: <span class="blank sm"></span>%</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Regular Biology — Genetics Initial Practice</span>
+      <span>Page 1 of 4</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 2: CODOMINANCE & MULTIPLE ALLELES (ABO BLOOD TYPES)
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div>Name: <span class="blank xl"></span></div>
+      <div>Date: <span class="blank md"></span></div>
+      <div>Period: <span class="blank sm"></span></div>
+    </div>
+
+    <div class="title-bar">GENETICS PRACTICE 2: Codominance &amp; Multiple Alleles (Blood Types)</div>
+
+    <div class="top-grid-equal">
+      <div class="info-box">
+        <h3>How ABO Blood Types Work</h3>
+        <p>Human blood type is controlled by <strong>three alleles</strong>: <strong>I<sup>A</sup></strong>, <strong>I<sup>B</sup></strong>, and <strong>i</strong>. Both <strong>I<sup>A</sup></strong> and <strong>I<sup>B</sup></strong> are dominant over <strong>i</strong>, and they are <strong>codominant</strong> to each other—meaning both A and B markers appear together in Type AB (not blended like incomplete dominance).</p>
+      </div>
+      <div>
+        <table class="key-table">
+          <thead>
+            <tr><th>Blood Type (Phenotype)</th><th>Possible Genotypes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Type A</strong></td><td>I<sup>A</sup>I<sup>A</sup> &nbsp;or&nbsp; I<sup>A</sup>i</td></tr>
+            <tr><td><strong>Type B</strong></td><td>I<sup>B</sup>I<sup>B</sup> &nbsp;or&nbsp; I<sup>B</sup>i</td></tr>
+            <tr><td><strong>Type AB</strong></td><td>I<sup>A</sup>I<sup>B</sup></td></tr>
+            <tr><td><strong>Type O</strong></td><td>ii</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Worked Example -->
+    <div class="example-box">
+      <div class="example-title">Worked Example: Mother with genotype I<sup>A</sup>i (Type A) &times; Father with genotype I<sup>A</sup>I<sup>B</sup> (Type AB)</div>
+      <div class="example-body">
+        <div class="ps-wrap worked">
+          <table class="ps ex-lg">
+            <tr>
+              <td class="corner-cell"></td>
+              <td class="allele-cell">I<sup>A</sup></td>
+              <td class="allele-cell">i</td>
+            </tr>
+            <tr>
+              <td class="allele-cell">I<sup>A</sup></td>
+              <td>I<sup>A</sup>I<sup>A</sup></td>
+              <td>I<sup>A</sup>i</td>
+            </tr>
+            <tr>
+              <td class="allele-cell">I<sup>B</sup></td>
+              <td>I<sup>A</sup>I<sup>B</sup></td>
+              <td>I<sup>B</sup>i</td>
+            </tr>
+          </table>
+        </div>
+        <div style="font-size: 9pt;">
+          <div><strong>Genotypes:</strong> 25% I<sup>A</sup>I<sup>A</sup>, 25% I<sup>A</sup>i, 25% I<sup>A</sup>I<sup>B</sup>, 25% I<sup>B</sup>i</div>
+          <div style="margin-top:3px;"><strong>Phenotypes:</strong> Notice that both <strong>I<sup>A</sup>I<sup>A</sup></strong> and <strong>I<sup>A</sup>i</strong> produce Type A blood!</div>
+          <div>&rarr; <strong>50% Type A</strong>, <strong>25% Type AB</strong>, <strong>25% Type B</strong> &nbsp;(Ratio: 2 Type A : 1 Type AB : 1 Type B)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 1 -->
+    <div class="problem problem-first">
+      <div class="problem-row">
+        <div class="ps-wrap wide-margin">
+          <table class="ps lg">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>1. Cross: I<sup>A</sup>I<sup>B</sup> &times; ii</strong> (Type AB parent &times; Type O parent)</p>
+          <p class="q-line">What percentage of their children are expected to have each blood type?</p>
+          <p class="q-line">
+            Type A: <span class="blank sm"></span>% &nbsp;&nbsp;
+            Type B: <span class="blank sm"></span>% &nbsp;&nbsp;
+            Type AB: <span class="blank sm"></span>% &nbsp;&nbsp;
+            Type O: <span class="blank sm"></span>%
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 2 -->
+    <div class="problem">
+      <div class="problem-row">
+        <div class="ps-wrap wide-margin">
+          <table class="ps lg">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>2.</strong> A mother who is <strong>heterozygous for Type A blood</strong> and a father who is <strong>heterozygous for Type B blood</strong> have children.</p>
+          <p class="q-line">Parent cross: <span class="blank"></span> &times; <span class="blank"></span></p>
+          <p class="q-line">a) What is the percentage chance of a child with Type O blood? <span class="blank sm"></span>%</p>
+          <p class="q-line">b) Phenotype ratio (Type A : Type B : Type AB : Type O): <span class="blank sm" style="min-width:22px;"></span> : <span class="blank sm" style="min-width:22px;"></span> : <span class="blank sm" style="min-width:22px;"></span> : <span class="blank sm" style="min-width:22px;"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 3 (4 widely-spaced squares) -->
+    <div class="problem">
+      <p class="problem-prompt" style="margin-bottom:2px;"><strong>3.</strong> A woman with <strong>Type B</strong> blood marries a man with <strong>Type A</strong> blood. They have five children, all with <strong>Type AB</strong> blood. Use the four Punnett squares below to test all four possible parental genotype combinations:</p>
+      <div class="four-squares-row">
+        <div class="four-sq-item">
+          <div class="four-sq-label">I<sup>B</sup>I<sup>B</sup> &times; I<sup>A</sup>I<sup>A</sup></div>
+          <div class="ps-wrap">
+            <table class="ps md">
+              <tr><td></td><td></td></tr>
+              <tr><td></td><td></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="four-sq-item">
+          <div class="four-sq-label">I<sup>B</sup>i &times; I<sup>A</sup>I<sup>A</sup></div>
+          <div class="ps-wrap">
+            <table class="ps md">
+              <tr><td></td><td></td></tr>
+              <tr><td></td><td></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="four-sq-item">
+          <div class="four-sq-label">I<sup>B</sup>I<sup>B</sup> &times; I<sup>A</sup>i</div>
+          <div class="ps-wrap">
+            <table class="ps md">
+              <tr><td></td><td></td></tr>
+              <tr><td></td><td></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="four-sq-item">
+          <div class="four-sq-label">I<sup>B</sup>i &times; I<sup>A</sup>i</div>
+          <div class="ps-wrap">
+            <table class="ps md">
+              <tr><td></td><td></td></tr>
+              <tr><td></td><td></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="q-line">a) Based on their five Type AB children, what are the most <em>probable</em> parental genotypes? <span class="blank"></span> &times; <span class="blank"></span></p>
+      <p class="q-line">b) If they later have a sixth child with <strong>Type O</strong> blood, what <em>must</em> their genotypes actually be? <span class="blank"></span> &times; <span class="blank"></span></p>
+    </div>
+
+    <!-- Problem 4 -->
+    <div class="problem">
+      <div class="problem-row">
+        <div class="ps-wrap wide-margin">
+          <table class="ps md">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>4.</strong> A woman with <strong>Type B</strong> blood has a child with <strong>Type O</strong> blood. (Use the square if helpful.)</p>
+          <p class="q-line">a) Child's genotype: <span class="blank sm"></span> &nbsp;&nbsp;&nbsp; Mother's genotype: <span class="blank sm"></span></p>
+          <p class="q-line">b) What <strong>genotypes</strong> could the biological father <strong>NOT</strong> have? <span class="blank lg"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Regular Biology — Genetics Initial Practice</span>
+      <span>Page 2 of 4</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: X-LINKED (SEX-LINKED) INHERITANCE
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div>Name: <span class="blank xl"></span></div>
+      <div>Date: <span class="blank md"></span></div>
+      <div>Period: <span class="blank sm"></span></div>
+    </div>
+
+    <div class="title-bar">GENETICS PRACTICE 3: X-Linked (Sex-Linked) Inheritance</div>
+
+    <div class="note-banner">
+      <strong>Directions:</strong> X-linked traits are controlled by genes on the X chromosome (written as superscripts). The Y chromosome does not carry an allele for these traits. <em>Note: Gender assigned at birth and gender identity are far more complex scientifically than a Punnett square; in these problems, use <strong>XX</strong> for female children and <strong>XY</strong> for male children assigned at birth, and report probabilities separately for each.</em>
+    </div>
+
+    <table class="key-table" style="margin-bottom: 8px;">
+      <thead>
+        <tr>
+          <th style="width:16%;">Trait</th>
+          <th style="width:31%;">Alleles</th>
+          <th style="width:31%;">Female (XX) Genotypes</th>
+          <th style="width:22%;">Male (XY) Genotypes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Color Vision</strong></td>
+          <td><strong>X<sup>B</sup></strong> = Normal &nbsp;|&nbsp; <strong>X<sup>b</sup></strong> = Color-blind</td>
+          <td><strong>X<sup>B</sup>X<sup>B</sup></strong> (normal), <strong>X<sup>B</sup>X<sup>b</sup></strong> (carrier), <strong>X<sup>b</sup>X<sup>b</sup></strong> (color-blind)</td>
+          <td><strong>X<sup>B</sup>Y</strong> (normal), <strong>X<sup>b</sup>Y</strong> (color-blind)</td>
+        </tr>
+        <tr>
+          <td><strong>Hemophilia</strong><br /><span style="font-size:8pt;color:#4b5563;">(blood clotting)</span></td>
+          <td><strong>X<sup>H</sup></strong> = Normal &nbsp;|&nbsp; <strong>X<sup>h</sup></strong> = Hemophilia</td>
+          <td><strong>X<sup>H</sup>X<sup>H</sup></strong> (normal), <strong>X<sup>H</sup>X<sup>h</sup></strong> (carrier), <strong>X<sup>h</sup>X<sup>h</sup></strong> (hemophilia)</td>
+          <td><strong>X<sup>H</sup>Y</strong> (normal), <strong>X<sup>h</sup>Y</strong> (hemophilia)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Worked Example -->
+    <div class="example-box">
+      <div class="example-title">Worked Example: Color-blind man (X<sup>b</sup>Y) &times; Homozygous dominant normal-vision woman (X<sup>B</sup>X<sup>B</sup>)</div>
+      <div class="example-body">
+        <div class="ps-wrap worked">
+          <table class="ps ex-lg">
+            <tr>
+              <td class="corner-cell"></td>
+              <td class="allele-cell">X<sup>B</sup></td>
+              <td class="allele-cell">X<sup>B</sup></td>
+            </tr>
+            <tr>
+              <td class="allele-cell">X<sup>b</sup></td>
+              <td>X<sup>B</sup>X<sup>b</sup></td>
+              <td>X<sup>B</sup>X<sup>b</sup></td>
+            </tr>
+            <tr>
+              <td class="allele-cell">Y</td>
+              <td>X<sup>B</sup>Y</td>
+              <td>X<sup>B</sup>Y</td>
+            </tr>
+          </table>
+        </div>
+        <div style="font-size: 9pt;">
+          <div><strong>Reading the square separately by XY and XX:</strong></div>
+          <div style="margin-top:2px;">&bull; For <strong>male</strong> children (2 XY boxes: X<sup>B</sup>Y, X<sup>B</sup>Y): <strong>0%</strong> chance of color-blindness (100% normal vision).</div>
+          <div style="margin-top:2px;">&bull; For <strong>female</strong> children (2 XX boxes: X<sup>B</sup>X<sup>b</sup>, X<sup>B</sup>X<sup>b</sup>): <strong>0%</strong> chance of color-blindness (100% normal vision, all carriers).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 1 -->
+    <div class="problem problem-first">
+      <div class="problem-row">
+        <div class="ps-wrap wide-margin">
+          <table class="ps lg">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>1.</strong> A man with <strong>normal color vision</strong> (<strong>X<sup>B</sup>Y</strong>) and a woman who is a <strong>carrier for color-blindness</strong> (<strong>X<sup>B</sup>X<sup>b</sup></strong>) have a child.</p>
+          <p class="q-line">&bull; For <strong>male</strong> children: <span class="blank sm"></span>% chance of color-blindness.</p>
+          <p class="q-line">&bull; For <strong>female</strong> children: <span class="blank sm"></span>% chance of color-blindness (and <span class="blank sm"></span>% chance of being a carrier).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 2 -->
+    <div class="problem">
+      <div class="problem-row">
+        <div class="ps-wrap wide-margin">
+          <table class="ps lg">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>2.</strong> Hemophilia is an X-linked recessive clotting condition. A woman who is a <strong>carrier for hemophilia</strong> and a man who <strong>has hemophilia</strong> have a child.</p>
+          <p class="q-line">Parent cross: <span class="blank"></span> &times; <span class="blank"></span></p>
+          <p class="q-line">&bull; For <strong>male</strong> children: <span class="blank sm"></span>% chance of hemophilia.</p>
+          <p class="q-line">&bull; For <strong>female</strong> children: <span class="blank sm"></span>% chance of hemophilia.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 3 -->
+    <div class="problem">
+      <div class="problem-row">
+        <div class="ps-wrap wide-margin">
+          <table class="ps lg">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>3.</strong> A woman who is <strong>color-blind</strong> and a man with <strong>normal color vision</strong> have a child.</p>
+          <p class="q-line">Parent cross: <span class="blank"></span> &times; <span class="blank"></span></p>
+          <p class="q-line">&bull; For <strong>male</strong> children: <span class="blank sm"></span>% chance of color-blindness.</p>
+          <p class="q-line">&bull; For <strong>female</strong> children: <span class="blank sm"></span>% chance of color-blindness.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem 4 -->
+    <div class="problem">
+      <div class="problem-row">
+        <div class="ps-wrap wide-margin">
+          <table class="ps lg">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+          </table>
+        </div>
+        <div class="problem-text">
+          <p class="problem-prompt"><strong>4.</strong> A man and his wife both see colors normally, but their newborn baby girl is color-blind. The husband is OUTRAGED and immediately sues for divorce on the grounds of infidelity! Test the most permissive normal-vision cross (<strong>X<sup>B</sup>Y &times; X<sup>B</sup>X<sup>b</sup></strong>):</p>
+          <p class="q-line">&bull; For <strong>male</strong> children: <span class="blank sm"></span>% chance of color-blindness. &nbsp; For <strong>female</strong> children: <span class="blank sm"></span>% chance.</p>
+          <p class="q-line">Could the baby girl inherit color-blindness from these alleles alone? Explain briefly:</p>
+          <p class="q-line"><span class="blank" style="width:100%;"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Regular Biology — Genetics Initial Practice</span>
+      <span>Page 3 of 4</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 4: PREDICTING GENOTYPES & PEDIGREES (FURRY ALIENS)
+       ========================================================= -->
+  <section class="page">
+    <div class="page-header">
+      <div>Name: <span class="blank xl"></span></div>
+      <div>Date: <span class="blank md"></span></div>
+      <div>Period: <span class="blank sm"></span></div>
+    </div>
+
+    <div class="title-bar">GENETICS PRACTICE 4: Predicting Genotypes &amp; Pedigrees</div>
+
+    <!-- Alien + Pedigree Key -->
+    <table class="key-table" style="margin-bottom: 6px;">
+      <thead>
+        <tr>
+          <th style="width:14%; text-align:center;">Alien</th>
+          <th style="width:30%;">Pedigree Symbol</th>
+          <th style="width:28%;">Phenotype</th>
+          <th style="width:28%;">Possible Genotypes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center; padding:3px;">
+            <img src="alien-gray.png" alt="Gray-furred alien" class="alien-key-img" />
+          </td>
+          <td><span class="sym-inline sym-shaded"></span> (male) or <span class="sym-inline sym-circle sym-shaded"></span> (female) &mdash; <em>Shaded</em></td>
+          <td><strong>Gray fur</strong> (Dominant)</td>
+          <td><strong>GG</strong> or <strong>Gg</strong></td>
+        </tr>
+        <tr>
+          <td style="text-align:center; padding:3px;">
+            <img src="alien-white.png" alt="White-furred alien" class="alien-key-img" />
+          </td>
+          <td><span class="sym-inline sym-unshaded"></span> (male) or <span class="sym-inline sym-circle sym-unshaded"></span> (female) &mdash; <em>Unshaded</em></td>
+          <td><strong>White fur</strong> (Recessive)</td>
+          <td><strong>gg</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Part A: 3 Parent-Offspring Deduction Cards -->
+    <div class="section-heading">Part A: Predict the Parent Genotypes</div>
+    <p style="margin: 0 0 5px 0; font-size: 8.8pt;">Predict the genotypes of each set of alien parents based on the phenotypes of the parents and offspring. Assume all possible offspring phenotypes are shown.</p>
+
+    <div class="cards-3">
+      <!-- Card 1: gg x Gg -->
+      <div class="cross-card">
+        <div class="cross-card-sub">Parents:</div>
+        <div class="alien-pair">
+          <img src="alien-white.png" alt="White alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+        </div>
+        <div class="parent-blanks"><span class="blank sm"></span> &times; <span class="blank sm"></span></div>
+        <div class="cross-card-sub">Offspring:</div>
+        <div class="alien-offspring">
+          <img src="alien-white.png" alt="White alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+          <img src="alien-white.png" alt="White alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+        </div>
+      </div>
+
+      <!-- Card 2: GG x gg -->
+      <div class="cross-card">
+        <div class="cross-card-sub">Parents:</div>
+        <div class="alien-pair">
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+          <img src="alien-white.png" alt="White alien" class="alien-mini-img" />
+        </div>
+        <div class="parent-blanks"><span class="blank sm"></span> &times; <span class="blank sm"></span></div>
+        <div class="cross-card-sub">Offspring:</div>
+        <div class="alien-offspring">
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+        </div>
+      </div>
+
+      <!-- Card 3: Gg x Gg -->
+      <div class="cross-card">
+        <div class="cross-card-sub">Parents:</div>
+        <div class="alien-pair">
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+        </div>
+        <div class="parent-blanks"><span class="blank sm"></span> &times; <span class="blank sm"></span></div>
+        <div class="cross-card-sub">Offspring:</div>
+        <div class="alien-offspring">
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+          <img src="alien-white.png" alt="White alien" class="alien-mini-img" />
+          <img src="alien-gray.png" alt="Gray alien" class="alien-mini-img" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Part B: Family Pedigree Puzzle -->
+    <div class="section-heading">Part B: Alien Family Pedigree Puzzle</div>
+    <div class="pedigree-section">
+      <div class="pedigree-box">
+        <svg viewBox="0 0 460 225" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-generation alien fur color pedigree">
+          <!-- Generation Labels -->
+          <text x="8" y="34" font-size="11" font-weight="700" fill="#4b5563">I</text>
+          <text x="8" y="112" font-size="11" font-weight="700" fill="#4b5563">II</text>
+          <text x="8" y="192" font-size="11" font-weight="700" fill="#4b5563">III</text>
+
+          <!-- Gen I marriage line & vertical drop -->
+          <line x1="204" y1="30" x2="266" y2="30" stroke="#111827" stroke-width="2" />
+          <line x1="235" y1="30" x2="235" y2="66" stroke="#111827" stroke-width="2" />
+          <!-- Gen II sibship bar (connects II-4, II-5, II-6) -->
+          <line x1="138" y1="66" x2="332" y2="66" stroke="#111827" stroke-width="2" />
+          <line x1="138" y1="66" x2="138" y2="92" stroke="#111827" stroke-width="2" />
+          <line x1="235" y1="66" x2="235" y2="92" stroke="#111827" stroke-width="2" />
+          <line x1="332" y1="66" x2="332" y2="92" stroke="#111827" stroke-width="2" />
+
+          <!-- Gen II left marriage (3 x 4) -->
+          <line x1="80" y1="108" x2="122" y2="108" stroke="#111827" stroke-width="2" />
+          <line x1="101" y1="108" x2="101" y2="146" stroke="#111827" stroke-width="2" />
+          <!-- Gen III left sibship bar -->
+          <line x1="38" y1="146" x2="164" y2="146" stroke="#111827" stroke-width="2" />
+          <line x1="38" y1="146" x2="38" y2="174" stroke="#111827" stroke-width="2" />
+          <line x1="80" y1="146" x2="80" y2="174" stroke="#111827" stroke-width="2" />
+          <line x1="122" y1="146" x2="122" y2="174" stroke="#111827" stroke-width="2" />
+          <line x1="164" y1="146" x2="164" y2="174" stroke="#111827" stroke-width="2" />
+
+          <!-- Gen II right marriage (6 x 7) -->
+          <line x1="348" y1="108" x2="390" y2="108" stroke="#111827" stroke-width="2" />
+          <line x1="369" y1="108" x2="369" y2="146" stroke="#111827" stroke-width="2" />
+          <!-- Gen III right sibship bar -->
+          <line x1="306" y1="146" x2="432" y2="146" stroke="#111827" stroke-width="2" />
+          <line x1="306" y1="146" x2="306" y2="174" stroke="#111827" stroke-width="2" />
+          <line x1="348" y1="146" x2="348" y2="174" stroke="#111827" stroke-width="2" />
+          <line x1="390" y1="146" x2="390" y2="174" stroke="#111827" stroke-width="2" />
+          <line x1="432" y1="146" x2="432" y2="174" stroke="#111827" stroke-width="2" />
+
+          <!-- Generation I Individuals -->
+          <!-- 1: Gray Male -->
+          <rect x="172" y="14" width="32" height="32" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <circle cx="172" cy="48" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
+          <text x="172" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">1</text>
+
+          <!-- 2: Gray Female -->
+          <circle cx="282" cy="30" r="16" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <circle cx="298" cy="48" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
+          <text x="298" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">2</text>
+
+          <!-- Generation II Individuals -->
+          <!-- 3: Gray Male -->
+          <rect x="48" y="92" width="32" height="32" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <circle cx="48" cy="126" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
+          <text x="48" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">3</text>
+
+          <!-- 4: Gray Female -->
+          <circle cx="138" cy="108" r="16" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <circle cx="154" cy="126" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
+          <text x="154" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">4</text>
+
+          <!-- 5: White Male -->
+          <rect x="219" y="92" width="32" height="32" fill="#ffffff" stroke="#111827" stroke-width="2" />
+          <circle cx="251" cy="126" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
+          <text x="251" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">5</text>
+
+          <!-- 6: Gray Male -->
+          <rect x="316" y="92" width="32" height="32" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <circle cx="316" cy="126" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
+          <text x="316" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">6</text>
+
+          <!-- 7: White Female -->
+          <circle cx="406" cy="108" r="16" fill="#ffffff" stroke="#111827" stroke-width="2" />
+          <circle cx="422" cy="126" r="10" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
+          <text x="422" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">7</text>
+
+          <!-- Generation III Left Offspring (Gray, White, Gray, Gray) -->
+          <circle cx="38" cy="188" r="14" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <circle cx="80" cy="188" r="14" fill="#ffffff" stroke="#111827" stroke-width="2" />
+          <rect x="108" y="174" width="28" height="28" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <rect x="150" y="174" width="28" height="28" fill="#64748b" stroke="#111827" stroke-width="2" />
+
+          <!-- Generation III Right Offspring (Gray, Gray, Gray, Gray) -->
+          <circle cx="306" cy="188" r="14" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <rect x="334" y="174" width="28" height="28" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <circle cx="390" cy="188" r="14" fill="#64748b" stroke="#111827" stroke-width="2" />
+          <rect x="418" y="174" width="28" height="28" fill="#64748b" stroke="#111827" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="pedigree-answers">
+        <div>Predict the <strong>most likely genotype</strong> of each numbered alien based on its phenotype and the phenotypes of its parents and offspring.</div>
+        <div class="pedigree-answer-grid">
+          <div>1: <span class="blank sm"></span></div>
+          <div>5: <span class="blank sm"></span></div>
+          <div>2: <span class="blank sm"></span></div>
+          <div>6: <span class="blank sm"></span></div>
+          <div>3: <span class="blank sm"></span></div>
+          <div>7: <span class="blank sm"></span></div>
+          <div>4: <span class="blank sm"></span></div>
+          <div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part C: Match the Child to the Parents -->
+    <div class="section-heading">Part C: Match the Offspring to the Parents</div>
+    <p style="margin: 0 0 5px 0; font-size: 8.8pt;">Each child on the right belongs to a <strong>different</strong> set of parents below (1, 2, or 3). Write the parent pair number on the blank next to each child.</p>
+
+    <div class="matching-grid">
+      <div class="parent-cards-row">
+        <div class="parent-mini-card">
+          <div class="badge-num">1</div>
+          <div class="alien-pair" style="margin-top:12px;">
+            <img src="alien-gray.png" alt="Gray alien" class="alien-match-img" />
+            <img src="alien-white.png" alt="White alien" class="alien-match-img" />
+          </div>
+          <div style="font-weight:700; font-size:10pt;">Gg &times; gg</div>
+        </div>
+        <div class="parent-mini-card">
+          <div class="badge-num">2</div>
+          <div class="alien-pair" style="margin-top:12px;">
+            <img src="alien-gray.png" alt="Gray alien" class="alien-match-img" />
+            <img src="alien-gray.png" alt="Gray alien" class="alien-match-img" />
+          </div>
+          <div style="font-weight:700; font-size:10pt;">Gg &times; GG</div>
+        </div>
+        <div class="parent-mini-card">
+          <div class="badge-num">3</div>
+          <div class="alien-pair" style="margin-top:12px;">
+            <img src="alien-white.png" alt="White alien" class="alien-match-img" />
+            <img src="alien-gray.png" alt="Gray alien" class="alien-match-img" />
+          </div>
+          <div style="font-weight:700; font-size:10pt;">gg &times; GG</div>
+        </div>
+      </div>
+
+      <div class="children-match-box">
+        <div class="child-match-row">
+          <img src="alien-gray.png" alt="Gray child" class="alien-mini-img" />
+          <span>GG</span>
+          <span>Parent #: <span class="blank sm"></span></span>
+        </div>
+        <div class="child-match-row">
+          <img src="alien-white.png" alt="White child" class="alien-mini-img" />
+          <span>gg</span>
+          <span>Parent #: <span class="blank sm"></span></span>
+        </div>
+        <div class="child-match-row">
+          <img src="alien-gray.png" alt="Gray child" class="alien-mini-img" />
+          <span>Gg</span>
+          <span>Parent #: <span class="blank sm"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Regular Biology — Genetics Initial Practice</span>
+      <span>Page 4 of 4</span>
+    </div>
+  </section>
+
+</body>
+</html>
